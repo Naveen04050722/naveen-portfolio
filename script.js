@@ -1,117 +1,19 @@
-
-document.addEventListener("DOMContentLoaded", () => {
-  // MOBILE NAVIGATION
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navLinks = document.querySelector(".nav-links");
-  const navItems = document.querySelectorAll(".nav-links a");
-
-  if (menuToggle && navLinks) {
-    menuToggle.setAttribute("aria-expanded", "false");
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-      );
-
-      menuToggle.textContent = isOpen ? "✕" : "☰";
-    });
-
-    // Close menu after selecting a navigation link
-    navItems.forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener("click", (event) => {
-      if (
-        navLinks.classList.contains("open") &&
-        !navLinks.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-        menuToggle.textContent = "☰";
-      }
-    });
-  }
-
-  // ACTIVE NAVIGATION LINK ON SCROLL
-  const sections = document.querySelectorAll("main section[id]");
-
-  function updateActiveNavigation() {
-    let currentSection = "";
-
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop - 150;
-      const sectionBottom = sectionTop + section.offsetHeight;
-
-      if (
-        window.scrollY >= sectionTop &&
-        window.scrollY < sectionBottom
-      ) {
-        currentSection = section.getAttribute("id");
-      }
-    });
-
-    navItems.forEach((link) => {
-      const target = link.getAttribute("href");
-
-      link.classList.toggle(
-        "active",
-        target === `#${currentSection}` && currentSection !== ""
-      );
-    });
-  }
-
-  window.addEventListener("scroll", updateActiveNavigation, {
-    passive: true
-  });
-
-  updateActiveNavigation();
-
-  // AUTOMATIC FOOTER YEAR
-  const yearElement = document.querySelector("#year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-  // PROJECT CARD HOVER ACCESSIBILITY
-  const projectCards = document.querySelectorAll(".project-card");
-
-  projectCards.forEach((card) => {
-    card.addEventListener("mouseenter", () => {
-      card.classList.add("is-hovered");
-    });
-
-    card.addEventListener("mouseleave", () => {
-      card.classList.remove("is-hovered");
-    });
-  });
-
-  // EMAIL AND PHONE LINKS
-  document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach((link) => {
-    link.setAttribute("rel", "noopener");
-  });
-
-  // CONSOLE MESSAGE
-  console.log(
-    "%c[NAVEEN'S CYBERSECURITY PORTFOLIO]",
-    "color:#67ed43;font-size:16px;font-weight:bold;"
-  );
-
-  console.log(
-    "%cSOC | SIEM | WAZUH | SYSMON | VAPT",
-    "color:#9aa9a0;font-size:12px;"
-  );
+document.addEventListener('DOMContentLoaded',()=>{
+ const menu=document.querySelector('.menu'),links=document.querySelector('.links');
+ const close=()=>{if(!menu||!links)return;links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')};
+ if(menu&&links){
+  menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu')});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  document.addEventListener('click',e=>{if(links.classList.contains('open')&&!links.contains(e.target)&&!menu.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ }
+ const role=document.getElementById('rotating-role');
+ const roles=['SOC ANALYST','SECURITY OPERATIONS','THREAT DETECTION','VULNERABILITY ASSESSMENT','INCIDENT INVESTIGATION'];
+ if(role&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;setInterval(()=>{role.style.opacity='0';setTimeout(()=>{i=(i+1)%roles.length;role.textContent=roles[i];role.style.opacity='1'},180)},2600)}
+ const reveal=document.querySelectorAll('.reveal');
+ if('IntersectionObserver'in window){const obs=new IntersectionObserver((entries,o)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});reveal.forEach((el,i)=>{el.style.transitionDelay=(i%4)*65+'ms';obs.observe(el)})}else reveal.forEach(el=>el.classList.add('visible'));
+ const sections=document.querySelectorAll('main section[id]'),anchors=document.querySelectorAll('.links a[href^="#"]');
+ if('IntersectionObserver'in window){const navObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)anchors.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>navObs.observe(s))}
+ const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+ const ticker=document.querySelector('.ticker-track');if(ticker){const box=ticker.parentElement;box.addEventListener('mouseenter',()=>ticker.style.animationPlayState='paused');box.addEventListener('mouseleave',()=>ticker.style.animationPlayState='running')}
 });
