@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0b">
-
-  <meta name="description" content="Nallabothula Naveen Babu — Cybersecurity Analyst, SOC Analyst and VAPT professional. Portfolio featuring Wazuh SIEM, Sysmon, threat detection and security projects.">
+  <meta name="description" content="Nallabothula Naveen Babu — Cybersecurity Analyst focused on SOC operations, SIEM monitoring, threat detection and vulnerability assessment.">
 
   <title>Nallabothula Naveen Babu | Cybersecurity Portfolio</title>
 
@@ -21,16 +19,21 @@
 <body>
 
 <header class="site-header">
+
   <a class="brand" href="#home">
     <span class="prompt">&gt;_</span>
     NAVEEN<span class="brand-light"> NALLABOTHULA</span>
   </a>
 
-  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+  <button class="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="primary-navigation">
     ☰
   </button>
 
-  <nav class="nav-links" aria-label="Main navigation">
+  <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
@@ -40,6 +43,7 @@
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
+
 </header>
 
 <main>
@@ -68,10 +72,10 @@
       Entry-level cybersecurity professional with a B.Tech in Computer Science
       and Engineering, specializing in IoT, Cyber Security and Blockchain
       Technology. Completed internships with HackerSchool, Wipro and Cisco.
-      Hands-on experience with SIEM monitoring, endpoint telemetry, threat
-      detection, network enumeration and vulnerability assessment. Google
-      Cybersecurity Professional Certificate holder, preparing for the
-      Certified Ethical Hacker (CEH) certification planned for January 2027.
+      Hands-on lab experience with SIEM monitoring, endpoint telemetry,
+      threat detection, network enumeration and vulnerability assessment.
+      Google Cybersecurity Professional Certificate holder, preparing for
+      the Certified Ethical Hacker (CEH) certification planned for January 2027.
       Seeking opportunities in SOC operations, cybersecurity analysis and VAPT.
     </p>
 
@@ -84,34 +88,42 @@
       <span>⌘ Web Security</span>
     </div>
 
-    <!-- ANIMATED CAREER ROLE TICKER -->
+    <!-- ANIMATED CAREER ROLES -->
 
-    <div class="role-ticker">
+    <div class="role-ticker" aria-label="Target cybersecurity roles">
+
       <div class="role-ticker-track">
 
-        <span>Information Security Analyst</span>
-        <span>Network Security Professional</span>
-        <span>Security Operations Analyst (SOC)</span>
-        <span>Security Analyst - VA</span>
-        <span>Security Engineer</span>
-        <span>VAPT Analyst</span>
-        <span>Application Security Analyst</span>
-        <span>Security Consultant</span>
-        <span>Information Security Consultant</span>
+        <div class="role-ticker-group">
 
-        <!-- Duplicate roles for continuous scrolling -->
+          <span>Information Security Analyst</span>
+          <span>Network Security Professional</span>
+          <span>Security Operations Analyst (SOC)</span>
+          <span>Security Analyst - VA</span>
+          <span>Security Engineer</span>
+          <span>VAPT Analyst</span>
+          <span>Application Security Analyst</span>
+          <span>Security Consultant</span>
+          <span>Information Security Consultant</span>
 
-        <span>Information Security Analyst</span>
-        <span>Network Security Professional</span>
-        <span>Security Operations Analyst (SOC)</span>
-        <span>Security Analyst - VA</span>
-        <span>Security Engineer</span>
-        <span>VAPT Analyst</span>
-        <span>Application Security Analyst</span>
-        <span>Security Consultant</span>
-        <span>Information Security Consultant</span>
+        </div>
+
+        <div class="role-ticker-group" aria-hidden="true">
+
+          <span>Information Security Analyst</span>
+          <span>Network Security Professional</span>
+          <span>Security Operations Analyst (SOC)</span>
+          <span>Security Analyst - VA</span>
+          <span>Security Engineer</span>
+          <span>VAPT Analyst</span>
+          <span>Application Security Analyst</span>
+          <span>Security Consultant</span>
+          <span>Information Security Consultant</span>
+
+        </div>
 
       </div>
+
     </div>
 
     <!-- TERMINAL -->
@@ -125,21 +137,33 @@
         <small>naveen@security:~</small>
       </div>
 
-      <p><span>root@security:~$</span> whoami</p>
-      <p class="terminal-output">
-        Cybersecurity Analyst | SOC L1 | Security Learner
-      </p>
+      <div class="terminal-body">
 
-      <p><span>root@security:~$</span> current_focus</p>
-      <p class="terminal-output">
-        SIEM Monitoring · Detection Engineering · VAPT
-      </p>
+        <p>
+          <span class="terminal-command">root@security:~$</span>
+          whoami
+        </p>
 
-      <p>
-        <span>root@security:~$</span>
-        status
-        <b class="terminal-status">● OPEN TO OPPORTUNITIES</b>
-      </p>
+        <p class="terminal-output">
+          Cybersecurity Analyst | SOC L1 | Security Learner
+        </p>
+
+        <p>
+          <span class="terminal-command">root@security:~$</span>
+          current_focus
+        </p>
+
+        <p class="terminal-output">
+          SIEM Monitoring · Detection Engineering · VAPT
+        </p>
+
+        <p>
+          <span class="terminal-command">root@security:~$</span>
+          status
+          <b class="terminal-status">● OPEN TO OPPORTUNITIES</b>
+        </p>
+
+      </div>
 
     </div>
 
@@ -192,8 +216,15 @@
 
       <img
         src="assets/hacker-profile.jpg"
-        alt="Cybersecurity profile image of Naveen Babu"
+        alt="Cybersecurity profile artwork"
+        onerror="this.style.display='none';this.nextElementSibling.hidden=false"
       >
+
+      <div class="image-fallback" hidden>
+        <span>&gt;_</span>
+        <strong>CYBERSECURITY</strong>
+        <small>PROFILE // 001</small>
+      </div>
 
       <div class="image-bottom-label">
         <span class="live-dot"></span>
@@ -202,30 +233,30 @@
 
     </div>
 
-    <!-- SIEM CARD -->
+    <!-- SIEM -->
 
     <div class="floating-card floating-card-top">
-      <span>◈</span>
+      <span class="float-icon">◈</span>
       <div>
         <strong>SIEM</strong>
         <small>Security Monitoring</small>
       </div>
     </div>
 
-    <!-- BLUE TEAM CARD -->
+    <!-- BLUE TEAM -->
 
     <div class="floating-card floating-card-bottom">
-      <span>⌬</span>
+      <span class="float-icon">⌬</span>
       <div>
         <strong>BLUE TEAM</strong>
         <small>Threat Detection</small>
       </div>
     </div>
 
-    <!-- RED TEAM CARD -->
+    <!-- RED TEAM -->
 
     <div class="floating-card floating-card-red">
-      <span>⚔</span>
+      <span class="float-icon">⚔</span>
       <div>
         <strong>RED TEAM</strong>
         <small>Security Testing</small>
@@ -266,7 +297,7 @@
 
   </div>
 
-  <div>
+  <div class="about-copy">
 
     <p class="section-kicker">01 / ABOUT ME</p>
 
@@ -308,7 +339,7 @@
 
 <!-- ================= SKILLS SECTION ================= -->
 
-<section class="section-wrap" id="skills">
+<section class="section-wrap section-block" id="skills">
 
   <div class="section-heading">
 
@@ -327,8 +358,10 @@
   <div class="skill-grid">
 
     <article class="skill-card">
+
       <div class="skill-icon">◈</div>
       <h3>SOC &amp; Blue Team</h3>
+
       <ul>
         <li>SIEM Fundamentals</li>
         <li>Security Monitoring</li>
@@ -337,13 +370,18 @@
         <li>Threat Detection</li>
         <li>Incident Response Fundamentals</li>
       </ul>
+
     </article>
 
     <article class="skill-card">
+
       <div class="skill-icon">⌘</div>
       <h3>Security Tools</h3>
+
       <ul>
         <li>Splunk</li>
+        <li>Wazuh</li>
+        <li>Sysmon</li>
         <li>Nmap</li>
         <li>Wireshark</li>
         <li>Burp Suite</li>
@@ -352,11 +390,14 @@
         <li>SQLmap, Gobuster, Dirsearch</li>
         <li>Hydra, John the Ripper, Nikto</li>
       </ul>
+
     </article>
 
     <article class="skill-card">
+
       <div class="skill-icon">⛨</div>
       <h3>Vulnerability &amp; Web Security</h3>
+
       <ul>
         <li>Vulnerability Assessment</li>
         <li>Network Enumeration</li>
@@ -369,11 +410,14 @@
         <li>Security Misconfiguration</li>
         <li>Honeypots &amp; CTFs</li>
       </ul>
+
     </article>
 
     <article class="skill-card">
+
       <div class="skill-icon">⌁</div>
       <h3>Operating Systems &amp; Networking</h3>
+
       <ul>
         <li>Kali Linux</li>
         <li>Linux</li>
@@ -383,17 +427,21 @@
         <li>DHCP</li>
         <li>HTTP/HTTPS</li>
       </ul>
+
     </article>
 
     <article class="skill-card">
+
       <div class="skill-icon">&lt;/&gt;</div>
       <h3>Programming &amp; Scripting</h3>
+
       <ul>
         <li>Python</li>
         <li>Bash</li>
         <li>JavaScript</li>
         <li>MySQL</li>
       </ul>
+
     </article>
 
   </div>
@@ -403,7 +451,7 @@
 
 <!-- ================= EXPERIENCE AND PROJECTS ================= -->
 
-<section class="section-wrap two-column" id="experience">
+<section class="section-wrap two-column section-block" id="experience">
 
   <!-- EXPERIENCE -->
 
@@ -415,6 +463,7 @@
     <div class="timeline">
 
       <article class="timeline-item">
+
         <span class="timeline-dot"></span>
 
         <h3>
@@ -428,9 +477,11 @@
           security tools to explore ethical hacking methodologies and
           foundational security testing workflows.
         </p>
+
       </article>
 
       <article class="timeline-item">
+
         <span class="timeline-dot"></span>
 
         <h3>
@@ -442,9 +493,11 @@
           Studied enterprise cybersecurity fundamentals, security awareness
           and foundational threat detection concepts.
         </p>
+
       </article>
 
       <article class="timeline-item">
+
         <span class="timeline-dot"></span>
 
         <h3>
@@ -456,6 +509,7 @@
           Developed foundational knowledge of networking concepts,
           network security principles and threat prevention.
         </p>
+
       </article>
 
     </div>
@@ -465,12 +519,14 @@
 
   <!-- PROJECTS -->
 
-  <div class="sub-panel" id="projects">
+  <div class="sub-panel projects-panel" id="projects">
 
     <p class="section-kicker">04 / HANDS-ON</p>
     <h2>Projects &amp; Labs</h2>
 
     <div class="project-grid">
+
+      <!-- SPLUNK -->
 
       <article class="project-card">
 
@@ -494,6 +550,8 @@
 
       </article>
 
+
+      <!-- CTF -->
 
       <article class="project-card">
 
@@ -519,6 +577,8 @@
       </article>
 
 
+      <!-- HONEYPOT -->
+
       <article class="project-card">
 
         <span class="project-symbol">◉</span>
@@ -542,31 +602,33 @@
       </article>
 
 
-      <!-- ENTERPRISE SOC PROJECT -->
+      <!-- ENTERPRISE SOC -->
 
       <article class="project-card project-featured">
 
         <span class="project-symbol">⌬</span>
+        <span class="project-status">FEATURED PROJECT</span>
 
         <h3>Enterprise SOC Home Lab — Wazuh SIEM</h3>
 
         <p>
-          Built a multi-endpoint SOC monitoring lab with Wazuh on Ubuntu,
-          Windows endpoint agents and Sysmon telemetry. Validated custom
-          failed-login and brute-force detections, investigated encoded
-          PowerShell execution, mapped activity to MITRE ATT&amp;CK, and
-          published incident reports with JSON evidence and screenshots.
+          Built a multi-endpoint SOC monitoring lab with Wazuh SIEM on Ubuntu,
+          two Windows endpoint agents and Sysmon telemetry. Created and
+          validated custom failed-login and brute-force detection rules,
+          investigated Windows authentication activity, RustDesk process
+          execution and encoded PowerShell activity. Documented six incident
+          reports with supporting screenshots and JSON alert evidence,
+          using MITRE ATT&amp;CK for detection context.
         </p>
 
         <div class="tags">
           <span>Wazuh SIEM</span>
           <span>Sysmon</span>
           <span>Windows Event ID 4625</span>
-          <span>Rule 100100</span>
-          <span>Rule 100101</span>
+          <span>Custom Rules 100100 / 100101</span>
           <span>Rule 92057</span>
           <span>MITRE ATT&amp;CK</span>
-          <span>Incident Response</span>
+          <span>Incident Reports IR-001–IR-006</span>
         </div>
 
         <div class="project-links">
@@ -596,7 +658,7 @@
 
 <!-- ================= CERTIFICATIONS, EDUCATION ================= -->
 
-<section class="section-wrap bottom-grid">
+<section class="section-wrap bottom-grid section-block">
 
   <!-- CERTIFICATIONS -->
 
@@ -606,35 +668,47 @@
     <h2>Certifications &amp; Training</h2>
 
     <div class="credential">
+
       <span class="credential-mark">G</span>
+
       <div>
         <h3>Google Cybersecurity Professional Certificate</h3>
         <p>Coursera · Completed</p>
       </div>
+
     </div>
 
     <div class="credential">
+
       <span class="credential-mark">CEH</span>
+
       <div>
         <h3>Certified Ethical Hacker (CEH)</h3>
         <p>Planned · January 2027</p>
       </div>
+
     </div>
 
     <div class="credential">
+
       <span class="credential-mark">U</span>
+
       <div>
         <h3>Cybersecurity Training</h3>
         <p>Udemy</p>
       </div>
+
     </div>
 
     <div class="credential">
+
       <span class="credential-mark">LAB</span>
+
       <div>
         <h3>Practical Cybersecurity Labs</h3>
         <p>Hack The Box · TryHackMe</p>
       </div>
+
     </div>
 
   </div>
@@ -703,7 +777,7 @@
 
 <footer id="contact" class="site-footer section-wrap">
 
-  <div>
+  <div class="footer-intro">
 
     <p class="section-kicker">08 / LET'S CONNECT</p>
 
@@ -728,6 +802,12 @@
 
     <span>⌖ India</span>
 
+    <a href="https://github.com/Naveen04050722"
+       target="_blank"
+       rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+
   </div>
 
   <div class="footer-bottom">
@@ -742,7 +822,6 @@
   </div>
 
 </footer>
-
 
 <script src="script.js"></script>
 
