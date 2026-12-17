@@ -10,7 +10,7 @@
      CONFIG — change these two values and the whole site updates.
      ══════════════════════════════════════════════════════════ */
   const CONFIG = {
-    githubUsername: 'GITHUB_USERNAME',
+    githubUsername: 'Naveen04050722',
     // Optional: set a specific repo for the notes link, e.g. 'hacking-notes'
     githubRepo: ''
   };
@@ -18,14 +18,14 @@
   /* Apply GitHub username everywhere it appears */
   function syncGithubLinks() {
     const user = CONFIG.githubUsername;
-    if (!user || user === 'GITHUB_USERNAME') return; // leave placeholders intact
+    if (!user || user === 'Naveen04050722') return; // leave placeholders intact
 
-    document.querySelectorAll('a[href*="GITHUB_USERNAME"]').forEach(function (a) {
+    document.querySelectorAll('a[href*="Naveen04050722"]').forEach(function (a) {
       const isRepoLink = CONFIG.githubRepo && a.dataset.repo === 'true';
       a.href = isRepoLink
         ? 'https://github.com/' + user + '/' + CONFIG.githubRepo
         : 'https://github.com/' + user;
-      a.textContent = a.textContent.replace(/GITHUB_USERNAME(\/[^\s]*)?/g, user + (isRepoLink ? '/' + CONFIG.githubRepo : ''));
+      a.textContent = a.textContent.replace(/Naveen04050722(\/[^\s]*)?/g, user + (isRepoLink ? '/' + CONFIG.githubRepo : ''));
     });
   }
   syncGithubLinks();
