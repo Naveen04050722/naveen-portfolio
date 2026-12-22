@@ -114,8 +114,9 @@
     'Jr. Penetration Tester',
     'Red Team · Purple Team',
     'SIEM · Splunk · Wazuh',
-    '70+ CTF machines rooted',
-    'Wazuh EDR · 6 IR reports'
+    '70+ CTF machines rooted · 9 documented',
+    'Wazuh EDR · 6 IR reports',
+    'VAPT & SIEM assessment lab'
   ];
 
   if (typedEl) {
