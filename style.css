@@ -525,7 +525,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ctf-sub .dot { width: 6px; height: 6px; border-radius: 50%; }
 .ctf-sub .dot.root { background: var(--blue); }
 .ctf-sub .dot.root2 { background: var(--accent); }
-.ctf-note { margin-top: .5rem; font-size: .62rem; color: var(--muted); max-width: 24ch; line-height: 1.45; }
+.ctf-note { margin-top: .5rem; font-size: .62rem; color: var(--muted); max-width: 30ch; line-height: 1.45; }
 
 .ctf-list { display: grid; gap: .4rem; }
 .ctf-row {
@@ -552,7 +552,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
 }
 .ctf-detect > p { font-size: .6rem; letter-spacing: .1em; color: var(--accent); margin-bottom: .7rem; }
-.detect-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.detect-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .detect-card {
   padding: .6rem .7rem; border: 1px solid var(--line);
   border-radius: var(--radius-sm); background: var(--bg-2);
@@ -747,6 +747,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: 9px; height: 9px; border-radius: 50%;
   background: var(--red); box-shadow: 0 0 0 2px var(--bg);
 }
+.chat-fab img { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; display: block; }
 
 .chat-panel {
   position: fixed; right: 1.1rem; bottom: 4.4rem; z-index: 119;
@@ -774,6 +775,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--accent); font-family: var(--font-mono);
   font-size: .7rem; font-weight: 600;
 }
+.chat-avatar img { width: 26px; height: 26px; object-fit: cover; border-radius: 7px; display: block; }
 .chat-title { font-size: .82rem; font-weight: 650; line-height: 1.2; }
 .chat-sub { font-size: .58rem; color: var(--muted); letter-spacing: .06em; }
 .chat-close {
@@ -870,7 +872,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .roles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ctf-board { grid-template-columns: 1fr; }
   .contact-card { grid-template-columns: 1fr; }
-  .detect-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .detect-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
