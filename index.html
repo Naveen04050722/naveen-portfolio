@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#05080d" />
 <title>Nallabothula Naveen Babu — SOC Analyst L1 &amp; Jr. Pentester / Red Team</title>
-<meta name="description" content="Purple-team cybersecurity analyst targeting SOC Analyst L1 and Jr. Penetration Tester / Red Team roles. 70+ CTF machines rooted, Wazuh SIEM/EDR lab with 6 incident reports, VAPT with PoCs, HackerSchool CSP certified." />
+<meta name="description" content="Purple-team cybersecurity analyst targeting SOC Analyst L1 and Jr. Penetration Tester / Red Team roles. 70+ CTF machines rooted, 9 documented writeups, Wazuh SIEM/EDR lab with 6 incident reports, VAPT assessment lab with Splunk SIEM monitoring, HackerSchool CSP certified." />
 <meta name="author" content="Nallabothula Naveen Babu" />
 <meta name="keywords" content="SOC Analyst L1, Jr. Penetration Tester, Red Team Analyst, Purple Team, Cybersecurity Analyst, VAPT Analyst, Security Operations, Splunk, Wazuh, SIEM, Burp Suite, Nessus, Kali Linux, privilege escalation, CTF, MITRE ATT&amp;CK" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Nallabothula Naveen Babu — SOC Analyst L1 &amp; Jr. Pentester / Red Team" />
-<meta property="og:description" content="Purple-team analyst: 70+ CTF machines rooted, Wazuh SIEM/EDR lab with 6 incident reports, VAPT with PoCs. Open to SOC L1 and Jr. Pentester roles." />
+<meta property="og:description" content="Purple-team analyst: 70+ CTF machines rooted, 9 documented writeups, Wazuh SIEM/EDR lab with 6 incident reports, VAPT assessment lab. Open to SOC L1 and Jr. Pentester roles." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -79,8 +79,8 @@
       <p class="intro">
         <strong>Purple-team</strong> cybersecurity analyst targeting <strong>SOC Analyst L1</strong> and
         <strong>Jr. Penetration Tester / Red Team</strong> roles. I break systems in authorised labs and
-        <strong class="hl">70+ CTF machines</strong>, then build the detection logic — Wazuh rules, Splunk SPL,
-        Sysmon telemetry — and write the investigation reports that catch the same techniques.
+        <strong class="hl">70+ CTF machines</strong> (9 documented writeups), then build the detection logic — Wazuh rules,
+        Splunk SPL, Sysmon telemetry — and write the investigation reports that catch the same techniques.
         HackerSchool CSP certified.
       </p>
 
@@ -94,10 +94,11 @@
           View GitHub
         </a>
         <a class="btn btn-ghost" href="https://naveen04050722.github.io/hacking-notes-naveen" target="_blank" rel="noopener">Hacking Notes</a>
+        <a class="btn btn-ghost" href="https://naveen04050722.github.io/VAPT-Assessment-Lab/" target="_blank" rel="noopener">VAPT Report</a>
       </div>
 
       <div class="hero-metrics">
-        <div class="metric"><b data-count="70">0</b><span>CTF machines rooted</span></div>
+        <div class="metric"><b data-count="70">0</b><span>CTF machines rooted · 9 documented</span></div>
         <div class="metric"><b data-count="6">0</b><span>Full IR reports (Wazuh lab)</span></div>
         <div class="metric"><b data-count="4">0</b><span>Internships &amp; programmes</span></div>
         <div class="metric"><b data-count="12">0</b><span>Target security roles</span></div>
@@ -162,10 +163,13 @@
       </p>
       <p>
         On the offensive side I've rooted <strong>70+ CTF machines</strong> across Hack The Box, TryHackMe and
-        HackerSchool, built a deliberately vulnerable Ubuntu target, and written VAPT findings with proof-of-concept
+        HackerSchool with <strong>9 fully documented writeups</strong>, built a deliberately vulnerable Ubuntu target, and written VAPT findings with proof-of-concept
         detail against the OWASP Top 10. On the defensive side I built a full <strong>Wazuh SIEM/EDR lab</strong>
         with Windows Sysmon telemetry, custom detection rules and <strong>six documented incident reports</strong>
         mapped to MITRE ATT&amp;CK.
+      </p>
+      <p>
+        On the assessment side I completed a <strong>two-phase VAPT and SIEM lab</strong> on a Windows Active Directory domain — confirming MS17-010, anonymous FTP write to the IIS web root, an ASP.NET web shell, SMB signing gaps and weak AD password policy — and built the Splunk searches that would detect the same activity.
       </p>
       <p>
         Across internships at <strong>HackerSchool</strong>, <strong>Wipro</strong> and <strong>Cisco</strong> I've studied
@@ -192,6 +196,7 @@
   ],
   <span class="j-key">"approach"</span>: <span class="j-val">"purple team"</span>,
   <span class="j-key">"ctf_machines"</span>: <span class="j-bool">70</span>,
+  <span class="j-key">"ctf_writeups"</span>: <span class="j-bool">9</span>,
   <span class="j-key">"ir_reports"</span>: <span class="j-bool">6</span>,
   <span class="j-key">"siem"</span>: [<span class="j-val">"Splunk"</span>, <span class="j-val">"Wazuh"</span>],
   <span class="j-key">"offensive"</span>: [<span class="j-val">"Burp"</span>, <span class="j-val">"SQLMap"</span>,
@@ -218,6 +223,8 @@
         <li>SIEM fundamentals</li><li>Security monitoring</li><li>Log analysis</li>
         <li>Alert triage</li><li>Threat detection</li><li>Incident response</li>
         <li>MITRE ATT&amp;CK</li><li>FIM &amp; file integrity</li>
+        <li>Splunk SPL searches</li><li>Kerberos 4768/4769</li>
+        <li>4625 failed-logon alerts</li><li>Password-spray detection</li>
       </ul>
     </article>
 
@@ -229,6 +236,9 @@
         <li>IDOR</li><li>Command injection</li><li>Privilege escalation</li>
         <li>Reverse shells</li><li>Pivoting (Chisel)</li><li>Burp Suite</li><li>SQLMap</li>
         <li>Nikto</li><li>Metasploit</li><li>VAPT reporting</li>
+        <li>MS17-010 validation</li><li>Anonymous FTP testing</li><li>SMB signing review</li>
+        <li>Active Directory attacks</li><li>Token impersonation</li>
+        <li>Kerbrute</li><li>PowerShell Remoting</li>
       </ul>
     </article>
 
@@ -374,10 +384,15 @@
     </article>
 
     <article class="project-card">
-      <div class="pc-top"><span class="pc-num mono">04</span><span class="tag">Offensive</span></div>
-      <h3>Web Application VAPT Assessment</h3>
-      <p>Systematic testing against the OWASP Top 10 using Burp Suite, SQLMap and Nikto. Documented findings with proof-of-concept detail, risk ratings and prioritised remediation guidance — written as a client-ready report.</p>
-      <ul class="chips chips-sm"><li>Burp Suite</li><li>SQLMap</li><li>Nikto</li><li>OWASP Top 10</li><li>PoC</li><li>Remediation</li></ul>
+      <div class="pc-top"><span class="pc-num mono">04</span><span class="tag tag-green">VAPT · SIEM</span></div>
+      <h3>VAPT &amp; SIEM Assessment Lab — Windows AD</h3>
+      <p>Two-phase assessment of an authorised Windows Active Directory lab: Nmap/Nessus enumeration, manual validation, AD security review and Splunk SIEM monitoring. Confirmed <strong>MS17-010</strong> on Client02, <strong>anonymous FTP write mapped to IIS web root</strong>, an <strong>ASP.NET web shell</strong> (static analysis), <strong>SMB signing not required</strong>, and weak <strong>AD password/lockout policy</strong>. Built Splunk searches for 4625 failed logons, 4768/4769 Kerberos baseline and password-spray patterns.</p>
+      <ul class="chips chips-sm">
+        <li>Nmap</li><li>Nessus</li><li>MS17-010</li><li>FTP/IIS</li><li>AD review</li><li>Splunk SPL</li><li>CVSS</li><li>Retest matrix</li>
+      </ul>
+      <div class="pc-highlight"><span class="mono">IMPACT</span> Confirmed vs scanner-reported findings · 97 screenshots captured · remediation/retest matrix documented.</div>
+      <a class="pc-link" href="https://naveen04050722.github.io/VAPT-Assessment-Lab/" target="_blank" rel="noopener">Read full VAPT report <span>→</span></a>
+      <a class="pc-link" href="https://github.com/Naveen04050722/VAPT-Assessment-Lab" target="_blank" rel="noopener">github.com/Naveen04050722/VAPT-Assessment-Lab <span>→</span></a>
     </article>
 
     <article class="project-card">
@@ -386,12 +401,22 @@
       <p>Implemented a honeypot to observe and record unauthorised access attempts, reviewed captured activity and documented security observations. Practised Wi-Fi scanning and password-strength testing on authorised lab networks only.</p>
       <ul class="chips chips-sm"><li>Honeypot</li><li>ESP32</li><li>Wi-Fi recon</li><li>Authorised testing</li></ul>
     </article>
+
+    <article class="project-card">
+      <div class="pc-top"><span class="pc-num mono">06</span><span class="tag">AD Attacks</span></div>
+      <h3>Active Directory Attack Chain — Impersonation &amp; Password Spray</h3>
+      <p>Lab attack chain: SMB <code>psexec</code> → SYSTEM → <strong>Incognito token impersonation</strong> (<code>JOYBOY56\luffy</code>) → <strong>PowerShell Remoting</strong> (<code>New-PSSession</code>, <code>Invoke-Command</code>) → <strong>Kerbrute password spraying</strong> → Domain Controller access. Each step mapped to detection: Sysmon Event ID 1, <code>wsmprovhost.exe</code> spawning PowerShell, 4771 pre-auth failures, 4769 Kerberos tickets.</p>
+      <ul class="chips chips-sm">
+        <li>Incognito</li><li>PowerShell Remoting</li><li>Kerbrute</li><li>Event Viewer</li><li>MITRE T1110</li>
+      </ul>
+      <a class="pc-link" href="https://naveen04050722.github.io/hacking-notes-naveen/" target="_blank" rel="noopener">AD attack chain writeup <span>→</span></a>
+    </article>
   </div>
 
   <div class="repo-strip">
     <div class="repo-strip-copy">
       <p class="mono repo-label">// OPEN SOURCE</p>
-      <p>Hacking notes, CTF writeups, Wazuh lab configs and IR templates are published on my GitHub and notes site.</p>
+      <p>Hacking notes, CTF writeups, VAPT assessment lab, Wazuh lab configs and IR templates are published on my GitHub and notes site.</p>
     </div>
     <a class="btn btn-ghost" href="https://github.com/Naveen04050722" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
@@ -414,7 +439,7 @@
         <span><i class="dot root"></i> user</span>
         <span><i class="dot root2"></i> root / admin</span>
       </div>
-      <p class="ctf-note">6 with full incident reports (IR-001–IR-006) · rest documented as hacking notes</p>
+      <p class="ctf-note">9 documented writeups (Atom, Breeze, Grunt, Kwibi, Prison, Shinchan, Snuggle, Tussle, Shiro) · 6 Wazuh IR reports</p>
     </div>
 
     <div class="ctf-list">
@@ -452,6 +477,7 @@
       <div class="detect-card"><span class="detect-tag">SUID abuse</span><p>Monitor <code>find / -perm -4000</code> execution and abnormal <code>bash -p</code>.</p></div>
       <div class="detect-card"><span class="detect-tag">SeImpersonate</span><p>Token-impersonation process creation, abnormal <code>whoami /priv</code>.</p></div>
       <div class="detect-card"><span class="detect-tag">SQL injection</span><p>WAF logs, SQL keyword anomalies, database error responses, outbound shell traffic.</p></div>
+      <div class="detect-card"><span class="detect-tag">MS17-010 SMBv1</span><p>Nessus plugin 97833 / Nmap <code>smb-vuln-ms17-010</code>; SMBv1 traffic anomaly; IDS signature for exploit pattern.</p></div>
       <div class="detect-card"><span class="detect-tag">Steghide / hidden files</span><p>Hidden-file creation and credential-file access patterns.</p></div>
       <div class="detect-card"><span class="detect-tag">Tunnelling</span><p>Pivoting indicators and lateral-movement flows in network telemetry.</p></div>
     </div>
@@ -639,9 +665,13 @@
 </footer>
 
 <button class="chat-fab" id="chatFab" aria-label="Open assistant" aria-expanded="false" aria-controls="chatPanel">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/>
-    <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9c0-2 1.5-3.5 3.5-3.5h7C17.5 5.5 19 7 19 9"/>
+    <path d="M4 9h16l-1.2 2.2H5.2L4 9Z"/>
+    <rect x="6" y="11.5" width="12" height="7" rx="2.5"/>
+    <circle cx="9.5" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+    <circle cx="14.5" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+    <path d="M10 17h4"/>
   </svg>
   <span class="chat-fab-dot" aria-hidden="true"></span>
 </button>
@@ -649,7 +679,16 @@
 <section class="chat-panel" id="chatPanel" role="dialog" aria-label="Portfolio assistant" aria-modal="false" hidden>
   <header class="chat-head">
     <div class="chat-head-info">
-      <span class="chat-avatar" aria-hidden="true">NN</span>
+      <span class="chat-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 9c0-2 1.5-3.5 3.5-3.5h7C17.5 5.5 19 7 19 9"/>
+          <path d="M4 9h16l-1.2 2.2H5.2L4 9Z"/>
+          <rect x="6" y="11.5" width="12" height="7" rx="2.5"/>
+          <circle cx="9.5" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="14.5" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+          <path d="M10 17h4"/>
+        </svg>
+      </span>
       <div>
         <p class="chat-title">Naveen's Assistant</p>
         <p class="chat-sub mono">// portfolio bot · online</p>
@@ -662,13 +701,14 @@
 
   <div class="chat-body" id="chatBody" aria-live="polite">
     <div class="chat-msg bot">
-      <p>Hi — I'm Naveen's portfolio assistant. Ask me about his <strong>SOC L1 / Jr. Pentester</strong> fit, the <strong>Wazuh SIEM lab</strong>, <strong>70+ CTF machines</strong>, skills, projects or contact details.</p>
+      <p>Hi — I'm Naveen's portfolio assistant. Ask me about his <strong>SOC L1 / Jr. Pentester</strong> fit, the <strong>Wazuh SIEM lab</strong>, the <strong>VAPT &amp; SIEM assessment lab</strong>, <strong>70+ CTF machines</strong>, skills, projects or contact details.</p>
     </div>
   </div>
 
   <div class="chat-quick" id="chatQuick" aria-label="Suggested questions">
     <button type="button" data-q="What roles is Naveen targeting?">Target roles</button>
     <button type="button" data-q="Tell me about the Wazuh SIEM lab">Wazuh lab</button>
+    <button type="button" data-q="Tell me about the VAPT assessment lab">VAPT lab</button>
     <button type="button" data-q="How many CTF machines has he rooted?">CTF count</button>
     <button type="button" data-q="What are his skills?">Skills</button>
     <button type="button" data-q="How can I contact him?">Contact</button>
