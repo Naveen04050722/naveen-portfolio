@@ -31,18 +31,47 @@
       Repo: <a href="https://github.com/Naveen04050722/enterprise-soc-home-lab" target="_blank" rel="noopener">enterprise-soc-home-lab</a>`
     },
     {
+      id: 'vapt',
+      keys: ['vapt', 'vapt lab', 'vapt assessment', 'assessment', 'ms17', 'ms17-010', 'eternalblue', 'ftp', 'iis', 'web shell', 'smb signing', 'splunk monitoring', 'siem monitoring', 'ad review', 'active directory review'],
+      reply: `His <strong>VAPT &amp; SIEM Assessment Lab</strong> is a two-phase assessment of an authorised Windows AD lab (DC, Windows 10 Client01, Windows 7 SP1 Client02):
+      <ul>
+        <li>Nmap full TCP/service/OS enumeration + Nessus Basic Network Scans</li>
+        <li>Confirmed <strong>MS17-010</strong> (CVE-2017-0143) on Client02 — remediation attempt failed, retest still VULNERABLE</li>
+        <li>Confirmed <strong>anonymous FTP write</strong> on Client02, mapped to the IIS web root via HTTP 200/404</li>
+        <li>Statically inspected an <strong>ASP.NET web shell</strong> (<code>cmdasp.aspx</code>, SHA-256 recorded) — execution not tested</li>
+        <li><strong>SMB signing enabled but not required</strong> on Client01/02; DC required</li>
+        <li>AD review: lockout threshold 0, min password length 7, test accounts enabled</li>
+        <li>Splunk ingestion from DC (112 events) and Client01 (23); searches for <strong>4625</strong> failed logons, <strong>4768/4769</strong> Kerberos baseline, password-spray pattern</li>
+      </ul>
+      Report: <a href="https://naveen04050722.github.io/VAPT-Assessment-Lab/" target="_blank" rel="noopener">Read the full VAPT report →</a><br>
+      Repo: <a href="https://github.com/Naveen04050722/VAPT-Assessment-Lab" target="_blank" rel="noopener">VAPT-Assessment-Lab</a>`
+    },
+    {
+      id: 'ad',
+      keys: ['ad attack', 'active directory attack', 'kerbrute', 'incognito', 'token impersonation', 'powershell remoting', 'pssession', 'invoke-command', 'password spray', 'kerberoast', 'as-rep'],
+      reply: `Naveen built an <strong>Active Directory attack chain</strong> in an authorised lab:
+      <ul>
+        <li>SMB <code>psexec</code> → <code>NT AUTHORITY\\SYSTEM</code></li>
+        <li><strong>Incognito token impersonation</strong> — <code>list_tokens -u</code>, <code>impersonate_token JOYBOY56\\luffy</code></li>
+        <li><strong>PowerShell Remoting</strong> — <code>New-PSSession -Computer WIN-ENCTKTRUCL7</code>, <code>Invoke-Command</code> to fetch and run a payload on the DC</li>
+        <li><strong>Kerbrute password spraying</strong> against the domain; verified in Event Viewer (4625/4624)</li>
+      </ul>
+      Detection mapping: Sysmon Event ID 1 for token activity, <code>wsmprovhost.exe</code> spawning PowerShell, 4771 Kerberos pre-auth failures, 4769 RC4 TGS requests.`
+    },
+    {
       id: 'ctf',
-      keys: ['ctf', 'machine', 'rooted', 'pwn', 'htb', 'hack the box', 'tryhackme', 'thm', '70', '25', 'count'],
+      keys: ['ctf', 'machine', 'rooted', 'pwn', 'htb', 'hack the box', 'tryhackme', 'thm', '70', '25', 'count', 'writeup', 'writeups'],
       reply: `Naveen has rooted <strong>70+ CTF machines</strong> across Hack The Box, TryHackMe and HackerSchool.
-      <strong>6</strong> of them have full incident reports (IR-001–IR-006); the rest are documented as hacking notes. He also maps attack chains to detection logic — e.g. SUID abuse, SeImpersonate, SQLi and tunnelling. See the <a href="#ctf">CTF section</a>.`
+      <strong>9 machines are fully documented</strong> as public writeups (Atom, Breeze, Grunt, Kwibi, Prison, Shinchan, Snuggle, Tussle, Shiro); the Wazuh lab has <strong>6 incident reports (IR-001–IR-006)</strong>. He also maps attack chains to detection logic — e.g. SUID abuse, SeImpersonate, SQLi, MS17-010 and tunnelling. See the <a href="#ctf">CTF section</a>.`
     },
     {
       id: 'skills',
       keys: ['skill', 'tool', 'tech', 'stack', 'know', 'proficien', 'splunk', 'burp', 'nmap', 'metasploit', 'python'],
       reply: `Core skills:
       <ul>
-        <li><strong>Blue team:</strong> SIEM, log analysis, alert triage, incident response, MITRE ATT&amp;CK, FIM</li>
-        <li><strong>Offensive:</strong> OWASP Top 10, SQLi, XSS, SSRF, IDOR, privilege escalation, pivoting, Burp Suite, SQLMap, Metasploit</li>
+        <li><strong>Blue team:</strong> SIEM, log analysis, alert triage, incident response, MITRE ATT&amp;CK, FIM, Splunk SPL, Kerberos 4768/4769, 4625 failed-logon alerts</li>
+        <li><strong>Offensive:</strong> OWASP Top 10, SQLi, XSS, SSRF, IDOR, privilege escalation, pivoting, Burp Suite, SQLMap, Metasploit, MS17-010 validation, anonymous FTP testing, SMB signing review</li>
+        <li><strong>AD attacks:</strong> password spraying (Kerbrute), token impersonation, PowerShell Remoting, Kerberoasting, AS-REP Roasting</li>
         <li><strong>Tooling:</strong> Splunk, Wazuh, Nmap, Wireshark, Nessus, Gobuster, Hydra, John</li>
         <li><strong>Systems:</strong> Kali Linux, Windows 11, Active Directory, TCP/IP, DNS, firewalls</li>
         <li><strong>Scripting:</strong> Python, Bash, PowerShell basics, MySQL</li>
@@ -63,20 +92,21 @@
     },
     {
       id: 'projects',
-      keys: ['project', 'lab', 'vapt', 'honeypot', 'ubuntu', 'splunk', 'github', 'repo', 'open source'],
+      keys: ['project', 'lab', 'honeypot', 'ubuntu', 'github', 'repo', 'open source'],
       reply: `Projects include:
       <ul>
         <li><strong>Wazuh SIEM/EDR lab</strong> (flagship) — 6 IR reports, custom rules</li>
         <li><strong>Splunk Enterprise</strong> monitoring and alerting lab</li>
         <li><strong>Vulnerable Ubuntu CTF machine</strong> — staged attack path</li>
-        <li><strong>Web App VAPT</strong> — OWASP Top 10 with PoCs and remediation</li>
+        <li><strong>VAPT &amp; SIEM assessment lab</strong> — Windows AD, MS17-010, FTP/IIS, Splunk</li>
         <li><strong>Honeypot &amp; ESP32 Wi-Fi testing</strong> (authorised lab)</li>
+        <li><strong>Active Directory attack chain</strong> — token impersonation, PowerShell Remoting, Kerbrute</li>
       </ul>
       See <a href="#projects">Projects</a> and <a href="https://github.com/Naveen04050722" target="_blank" rel="noopener">GitHub</a>.`
     },
     {
       id: 'notes',
-      keys: ['note', 'writeup', 'blog', 'knowledge', 'hacking notes', 'methodology'],
+      keys: ['note', 'blog', 'knowledge', 'hacking notes', 'methodology'],
       reply: `Naveen maintains a published <strong>10-section offensive security knowledge base</strong> — reconnaissance, web vulnerabilities, privilege escalation, Active Directory, ports &amp; services, Wi-Fi testing. It is written as reusable analyst/tester reference material.
       <a href="https://naveen04050722.github.io/hacking-notes-naveen" target="_blank" rel="noopener">Open hacking notes →</a>`
     },
@@ -107,7 +137,7 @@
     {
       id: 'resume',
       keys: ['resume', 'cv', 'download', 'pdf'],
-      reply: `You can download his resume here: <a href="assets/Nallabothula_Naveen_Babu_Resume.pdf" download>Nallabothula_Naveen_Babu_Resume.pdf</a>. It covers the Wazuh SIEM/EDR lab, 6 incident reports, VAPT labs and certifications.`
+      reply: `You can download his resume here: <a href="assets/Nallabothula_Naveen_Babu_Resume.pdf" download>Nallabothula_Naveen_Babu_Resume.pdf</a>. It covers the Wazuh SIEM/EDR lab, 6 incident reports, VAPT lab and certifications.`
     },
     {
       id: 'purple',
@@ -117,7 +147,7 @@
     {
       id: 'greet',
       keys: ['hi', 'hello', 'hey', 'yo', 'namaste', 'good morning', 'good evening'],
-      reply: `Hi! Ask me about Naveen's SOC L1 / Jr. Pentester fit, the Wazuh SIEM lab, 70+ CTF machines, skills, projects or contact details.`
+      reply: `Hi! Ask me about Naveen's SOC L1 / Jr. Pentester fit, the Wazuh SIEM lab, the VAPT assessment lab, 70+ CTF machines, skills, projects or contact details.`
     },
     {
       id: 'thanks',
@@ -126,7 +156,7 @@
     }
   ];
 
-  const FALLBACK = `I can answer questions about Naveen's <strong>target roles</strong>, <strong>Wazuh SIEM/EDR lab</strong>, <strong>70+ CTF machines</strong>, <strong>skills</strong>, <strong>projects</strong>, <strong>certifications</strong>, <strong>hacking notes</strong> or <strong>contact details</strong>. Try one of the quick questions below.`;
+  const FALLBACK = `I can answer questions about Naveen's <strong>target roles</strong>, <strong>Wazuh SIEM/EDR lab</strong>, <strong>VAPT &amp; SIEM assessment lab</strong>, <strong>Active Directory attack chain</strong>, <strong>70+ CTF machines</strong>, <strong>skills</strong>, <strong>projects</strong>, <strong>certifications</strong>, <strong>hacking notes</strong> or <strong>contact details</strong>. Try one of the quick questions below.`;
 
   function normalise(text) {
     return text.toLowerCase().replace(/[^\w\s+&.-]/g, ' ').replace(/\s+/g, ' ').trim();
