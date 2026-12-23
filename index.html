@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#05080d" />
 <title>Nallabothula Naveen Babu — SOC Analyst L1 &amp; Jr. Pentester / Red Team</title>
-<meta name="description" content="Purple-team cybersecurity analyst targeting SOC Analyst L1 and Jr. Penetration Tester / Red Team roles. 70+ CTF machines rooted, 9 documented writeups, Wazuh SIEM/EDR lab with 6 incident reports, VAPT assessment lab with Splunk SIEM monitoring, HackerSchool CSP certified." />
+<meta name="description" content="Purple-team cybersecurity analyst targeting SOC Analyst L1 and Jr. Penetration Tester / Red Team roles. 70+ CTF machines rooted, 9 documented writeups, Wazuh SIEM/EDR lab with 6 incident reports, VAPT assessment lab with Splunk SIEM monitoring, secure Python application, HackerSchool CSP certified." />
 <meta name="author" content="Nallabothula Naveen Babu" />
-<meta name="keywords" content="SOC Analyst L1, Jr. Penetration Tester, Red Team Analyst, Purple Team, Cybersecurity Analyst, VAPT Analyst, Security Operations, Splunk, Wazuh, SIEM, Burp Suite, Nessus, Kali Linux, privilege escalation, CTF, MITRE ATT&amp;CK" />
+<meta name="keywords" content="SOC Analyst L1, Jr. Penetration Tester, Red Team Analyst, Purple Team, Cybersecurity Analyst, VAPT Analyst, Security Operations, Splunk, Wazuh, SIEM, Burp Suite, Nessus, Kali Linux, privilege escalation, CTF, MITRE ATT&amp;CK, secure coding, AppSec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Nallabothula Naveen Babu — SOC Analyst L1 &amp; Jr. Pentester / Red Team" />
-<meta property="og:description" content="Purple-team analyst: 70+ CTF machines rooted, 9 documented writeups, Wazuh SIEM/EDR lab with 6 incident reports, VAPT assessment lab. Open to SOC L1 and Jr. Pentester roles." />
+<meta property="og:description" content="Purple-team analyst: 70+ CTF machines rooted, 9 documented writeups, Wazuh SIEM/EDR lab with 6 incident reports, VAPT assessment lab, secure Python application. Open to SOC L1 and Jr. Pentester roles." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -172,6 +172,9 @@
         On the assessment side I completed a <strong>two-phase VAPT and SIEM lab</strong> on a Windows Active Directory domain — confirming MS17-010, anonymous FTP write to the IIS web root, an ASP.NET web shell, SMB signing gaps and weak AD password policy — and built the Splunk searches that would detect the same activity.
       </p>
       <p>
+        On the secure-coding side I built a <strong>Python secure application</strong> — input validation, scrypt password hashing, TOTP 2FA, rate limiting, account lockout, parameterised SQLite and security event logging — 58 unit tests, standard library only.
+      </p>
+      <p>
         Across internships at <strong>HackerSchool</strong>, <strong>Wipro</strong> and <strong>Cisco</strong> I've studied
         enterprise security operations, network defence and ethical-hacking methodology. I maintain a published
         <strong>10-section hacking notes knowledge base</strong> — reconnaissance, web vulnerabilities, privilege escalation,
@@ -201,6 +204,8 @@
   <span class="j-key">"siem"</span>: [<span class="j-val">"Splunk"</span>, <span class="j-val">"Wazuh"</span>],
   <span class="j-key">"offensive"</span>: [<span class="j-val">"Burp"</span>, <span class="j-val">"SQLMap"</span>,
                 <span class="j-val">"Metasploit"</span>, <span class="j-val">"Nmap"</span>],
+  <span class="j-key">"secure_coding"</span>: [<span class="j-val">"scrypt"</span>, <span class="j-val">"TOTP"</span>,
+                   <span class="j-val">"rate limiting"</span>, <span class="j-val">"lockout"</span>],
   <span class="j-key">"certified"</span>: <span class="j-bool">true</span>,
   <span class="j-key">"open_to_work"</span>: <span class="j-bool">true</span>
 }</code></pre>
@@ -278,6 +283,16 @@
         <li>Analytical thinking</li><li>Incident documentation</li><li>Attention to detail</li>
         <li>Root-cause analysis</li><li>Team collaboration</li><li>Fast learner</li>
         <li>Shift readiness</li><li>Client communication</li>
+      </ul>
+    </article>
+
+    <article class="skill-card">
+      <header><span class="sk-ico">⌘</span><h3>Secure Coding &amp; AppSec</h3><span class="sk-pct">Working</span></header>
+      <div class="meter"><span style="--v:72%"></span></div>
+      <ul class="chips">
+        <li>Input validation (allow-list)</li><li>scrypt password hashing</li><li>TOTP 2FA (RFC 6238)</li>
+        <li>Rate limiting</li><li>Account lockout</li><li>Parameterised SQL</li>
+        <li>Security logging</li><li>Username enumeration prevention</li>
       </ul>
     </article>
   </div>
@@ -411,12 +426,23 @@
       </ul>
       <a class="pc-link" href="https://naveen04050722.github.io/hacking-notes-naveen/" target="_blank" rel="noopener">AD attack chain writeup <span>→</span></a>
     </article>
+
+    <article class="project-card">
+      <div class="pc-top"><span class="pc-num mono">07</span><span class="tag tag-green">AppSec · Secure Coding</span></div>
+      <h3>Secure Python Application — Secure Coding Lab</h3>
+      <p>Python application demonstrating secure coding practices using only the standard library. Implements <strong>input validation</strong> with strict allow-list rules, <strong>scrypt</strong> password hashing with a random 16-byte salt per user, <strong>TOTP 2FA</strong> (RFC 6238), <strong>sliding-window rate limiting</strong> (20 login attempts / 60s per source), <strong>account lockout</strong> (5 failures → 5 minutes), generic error messages to prevent username enumeration, parameterised SQLite queries, and security event logging designed to forward to Splunk or Wazuh.</p>
+      <ul class="chips chips-sm">
+        <li>Python 3.9+</li><li>scrypt</li><li>TOTP / RFC 6238</li><li>Rate limiting</li><li>Account lockout</li><li>SQLite</li><li>Security logging</li><li>58 unit tests</li>
+      </ul>
+      <div class="pc-highlight"><span class="mono">IMPACT</span> 58 passing tests · constant-time comparison (hmac.compare_digest) · generic error messages prevent username enumeration · log lines structured for SIEM ingestion.</div>
+      <a class="pc-link" href="https://github.com/Naveen04050722/secure-python-app" target="_blank" rel="noopener">github.com/Naveen04050722/secure-python-app <span>→</span></a>
+    </article>
   </div>
 
   <div class="repo-strip">
     <div class="repo-strip-copy">
       <p class="mono repo-label">// OPEN SOURCE</p>
-      <p>Hacking notes, CTF writeups, VAPT assessment lab, Wazuh lab configs and IR templates are published on my GitHub and notes site.</p>
+      <p>Hacking notes, CTF writeups, VAPT assessment lab, secure Python app, Wazuh lab configs and IR templates are published on my GitHub and notes site.</p>
     </div>
     <a class="btn btn-ghost" href="https://github.com/Naveen04050722" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
@@ -478,6 +504,7 @@
       <div class="detect-card"><span class="detect-tag">SeImpersonate</span><p>Token-impersonation process creation, abnormal <code>whoami /priv</code>.</p></div>
       <div class="detect-card"><span class="detect-tag">SQL injection</span><p>WAF logs, SQL keyword anomalies, database error responses, outbound shell traffic.</p></div>
       <div class="detect-card"><span class="detect-tag">MS17-010 SMBv1</span><p>Nessus plugin 97833 / Nmap <code>smb-vuln-ms17-010</code>; SMBv1 traffic anomaly; IDS signature for exploit pattern.</p></div>
+      <div class="detect-card"><span class="detect-tag">Secure coding</span><p>scrypt hashing · TOTP 2FA · rate limit + lockout · parameterised SQL · security event logs → SIEM.</p></div>
       <div class="detect-card"><span class="detect-tag">Steghide / hidden files</span><p>Hidden-file creation and credential-file access patterns.</p></div>
       <div class="detect-card"><span class="detect-tag">Tunnelling</span><p>Pivoting indicators and lateral-movement flows in network telemetry.</p></div>
     </div>
@@ -701,7 +728,7 @@
 
   <div class="chat-body" id="chatBody" aria-live="polite">
     <div class="chat-msg bot">
-      <p>Hi — I'm Naveen's portfolio assistant. Ask me about his <strong>SOC L1 / Jr. Pentester</strong> fit, the <strong>Wazuh SIEM lab</strong>, the <strong>VAPT &amp; SIEM assessment lab</strong>, <strong>70+ CTF machines</strong>, skills, projects or contact details.</p>
+      <p>Hi — I'm Naveen's portfolio assistant. Ask me about his <strong>SOC L1 / Jr. Pentester</strong> fit, the <strong>Wazuh SIEM lab</strong>, the <strong>VAPT &amp; SIEM assessment lab</strong>, the <strong>Secure Python application</strong>, <strong>70+ CTF machines</strong>, skills, projects or contact details.</p>
     </div>
   </div>
 
@@ -709,6 +736,7 @@
     <button type="button" data-q="What roles is Naveen targeting?">Target roles</button>
     <button type="button" data-q="Tell me about the Wazuh SIEM lab">Wazuh lab</button>
     <button type="button" data-q="Tell me about the VAPT assessment lab">VAPT lab</button>
+    <button type="button" data-q="Tell me about the Secure Python App">Secure Python app</button>
     <button type="button" data-q="How many CTF machines has he rooted?">CTF count</button>
     <button type="button" data-q="What are his skills?">Skills</button>
     <button type="button" data-q="How can I contact him?">Contact</button>
