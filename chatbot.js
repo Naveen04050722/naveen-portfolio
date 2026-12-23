@@ -59,6 +59,22 @@
       Detection mapping: Sysmon Event ID 1 for token activity, <code>wsmprovhost.exe</code> spawning PowerShell, 4771 Kerberos pre-auth failures, 4769 RC4 TGS requests.`
     },
     {
+      id: 'secureapp',
+      keys: ['secure python', 'secure coding', 'appsec', 'scrypt', 'totp', 'rate limit', 'rate limiting', 'lockout', 'python app', 'secure app', 'secure application'],
+      reply: `Naveen built a <strong>Secure Python Application</strong> — a secure coding lab using only the Python standard library:
+      <ul>
+        <li><strong>Input validation</strong> — strict allow-list rules</li>
+        <li><strong>scrypt</strong> password hashing with a random 16-byte salt per user</li>
+        <li><strong>TOTP 2FA</strong> (RFC 6238)</li>
+        <li><strong>Rate limiting</strong> — 20 login attempts / 60s per source</li>
+        <li><strong>Account lockout</strong> — 5 failures → 5 minutes</li>
+        <li>Generic error messages to prevent username enumeration</li>
+        <li>Parameterised SQLite queries + security event logging for SIEM</li>
+      </ul>
+      <strong>58 passing unit tests</strong> · constant-time comparison (<code>hmac.compare_digest</code>) · standard library only.<br>
+      Repo: <a href="https://github.com/Naveen04050722/secure-python-app" target="_blank" rel="noopener">github.com/Naveen04050722/secure-python-app</a>`
+    },
+    {
       id: 'ctf',
       keys: ['ctf', 'machine', 'rooted', 'pwn', 'htb', 'hack the box', 'tryhackme', 'thm', '70', '25', 'count', 'writeup', 'writeups'],
       reply: `Naveen has rooted <strong>70+ CTF machines</strong> across Hack The Box, TryHackMe and HackerSchool.
@@ -72,6 +88,7 @@
         <li><strong>Blue team:</strong> SIEM, log analysis, alert triage, incident response, MITRE ATT&amp;CK, FIM, Splunk SPL, Kerberos 4768/4769, 4625 failed-logon alerts</li>
         <li><strong>Offensive:</strong> OWASP Top 10, SQLi, XSS, SSRF, IDOR, privilege escalation, pivoting, Burp Suite, SQLMap, Metasploit, MS17-010 validation, anonymous FTP testing, SMB signing review</li>
         <li><strong>AD attacks:</strong> password spraying (Kerbrute), token impersonation, PowerShell Remoting, Kerberoasting, AS-REP Roasting</li>
+        <li><strong>Secure coding:</strong> allow-list validation, scrypt password hashing, TOTP 2FA, rate limiting, account lockout, parameterised SQL, security logging</li>
         <li><strong>Tooling:</strong> Splunk, Wazuh, Nmap, Wireshark, Nessus, Gobuster, Hydra, John</li>
         <li><strong>Systems:</strong> Kali Linux, Windows 11, Active Directory, TCP/IP, DNS, firewalls</li>
         <li><strong>Scripting:</strong> Python, Bash, PowerShell basics, MySQL</li>
@@ -101,6 +118,7 @@
         <li><strong>VAPT &amp; SIEM assessment lab</strong> — Windows AD, MS17-010, FTP/IIS, Splunk</li>
         <li><strong>Honeypot &amp; ESP32 Wi-Fi testing</strong> (authorised lab)</li>
         <li><strong>Active Directory attack chain</strong> — token impersonation, PowerShell Remoting, Kerbrute</li>
+        <li><strong>Secure Python application</strong> — scrypt, TOTP 2FA, rate limiting, lockout, 58 unit tests</li>
       </ul>
       See <a href="#projects">Projects</a> and <a href="https://github.com/Naveen04050722" target="_blank" rel="noopener">GitHub</a>.`
     },
@@ -137,17 +155,17 @@
     {
       id: 'resume',
       keys: ['resume', 'cv', 'download', 'pdf'],
-      reply: `You can download his resume here: <a href="assets/Nallabothula_Naveen_Babu_Resume.pdf" download>Nallabothula_Naveen_Babu_Resume.pdf</a>. It covers the Wazuh SIEM/EDR lab, 6 incident reports, VAPT lab and certifications.`
+      reply: `You can download his resume here: <a href="assets/Nallabothula_Naveen_Babu_Resume.pdf" download>Nallabothula_Naveen_Babu_Resume.pdf</a>. It covers the Wazuh SIEM/EDR lab, 6 incident reports, VAPT lab, secure Python app and certifications.`
     },
     {
       id: 'purple',
       keys: ['purple', 'blue', 'red', 'approach', 'philosophy', 'why', 'about', 'summary'],
-      reply: `Naveen works as a <strong>purple-team analyst</strong>: he runs attack chains in authorised labs and CTFs (70+ machines), then builds the detection logic — Wazuh rules, Splunk SPL, Sysmon telemetry — and writes investigation reports that catch the same techniques. That dual perspective is why he fits both <strong>SOC L1</strong> and <strong>Jr. Pentester / Red Team</strong> roles.`
+      reply: `Naveen works as a <strong>purple-team analyst</strong>: he runs attack chains in authorised labs and CTFs (70+ machines), then builds the detection logic — Wazuh rules, Splunk SPL, Sysmon telemetry — and writes investigation reports that catch the same techniques. He also builds secure implementations (scrypt, TOTP 2FA, rate limiting) so he understands both sides of the fix. That dual perspective is why he fits both <strong>SOC L1</strong> and <strong>Jr. Pentester / Red Team</strong> roles.`
     },
     {
       id: 'greet',
       keys: ['hi', 'hello', 'hey', 'yo', 'namaste', 'good morning', 'good evening'],
-      reply: `Hi! Ask me about Naveen's SOC L1 / Jr. Pentester fit, the Wazuh SIEM lab, the VAPT assessment lab, 70+ CTF machines, skills, projects or contact details.`
+      reply: `Hi! Ask me about Naveen's SOC L1 / Jr. Pentester fit, the Wazuh SIEM lab, the VAPT assessment lab, the Secure Python application, 70+ CTF machines, skills, projects or contact details.`
     },
     {
       id: 'thanks',
@@ -156,7 +174,7 @@
     }
   ];
 
-  const FALLBACK = `I can answer questions about Naveen's <strong>target roles</strong>, <strong>Wazuh SIEM/EDR lab</strong>, <strong>VAPT &amp; SIEM assessment lab</strong>, <strong>Active Directory attack chain</strong>, <strong>70+ CTF machines</strong>, <strong>skills</strong>, <strong>projects</strong>, <strong>certifications</strong>, <strong>hacking notes</strong> or <strong>contact details</strong>. Try one of the quick questions below.`;
+  const FALLBACK = `I can answer questions about Naveen's <strong>target roles</strong>, <strong>Wazuh SIEM/EDR lab</strong>, <strong>VAPT &amp; SIEM assessment lab</strong>, <strong>Active Directory attack chain</strong>, <strong>Secure Python application</strong>, <strong>70+ CTF machines</strong>, <strong>skills</strong>, <strong>projects</strong>, <strong>certifications</strong>, <strong>hacking notes</strong> or <strong>contact details</strong>. Try one of the quick questions below.`;
 
   function normalise(text) {
     return text.toLowerCase().replace(/[^\w\s+&.-]/g, ' ').replace(/\s+/g, ' ').trim();
