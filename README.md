@@ -1,17 +1,18 @@
 # Nallabothula Naveen Babu
+
 ### Cybersecurity Analyst | SOC Analyst L1 | Junior Penetration Tester
 
 **Detection Engineering · Security Operations · Vulnerability Assessment · Active Directory Security**
 
 > **Purple Team Mindset: Understand the Attack. Engineer the Detection. Strengthen the Defense.**
 
-> **70+ CTF machines completed · 9 documented writeups · 6 Wazuh incident investigation reports · SOC & VAPT assessment labs**
+> **70+ CTF labs completed · 8 complete writeups · 1 WIP · 6 Wazuh incident investigation reports · SOC, VAPT & secure-coding labs**
 
 I am a cybersecurity professional focused on Security Operations, Threat Detection, Vulnerability Assessment, and Offensive Security. My technical experience combines hands-on SIEM/EDR implementation, security event investigation, detection engineering, network security assessment, and practical penetration-testing exercises in authorized environments.
 
 I focus on understanding security incidents beyond individual alerts — analysing underlying activity, correlating evidence, identifying potential attack techniques, and developing actionable security improvements.
 
-My practical work includes building a Wazuh SIEM/EDR home lab, engineering custom detection rules, investigating endpoint security events, performing vulnerability assessments, and documenting Windows, Linux, network, and Active Directory security exercises.
+My practical work includes building a Wazuh SIEM/EDR home lab, engineering custom detection rules, investigating endpoint security events, performing vulnerability assessments, developing secure Python applications with detection integration, and documenting Windows, Linux, network, and Active Directory security exercises.
 
 **Primary Interests:** SOC Operations | Security Monitoring | Incident Response | Detection Engineering | VAPT | Threat Analysis
 
@@ -21,9 +22,10 @@ My practical work includes building a Wazuh SIEM/EDR home lab, engineering custo
 
 | Resource | Focus |
 |---|---|
-| [Portfolio Website](https://naveen04050722.github.io/sample/) | Professional profile and technical capabilities |
+| [Portfolio Website](https://naveen04050722.github.io/naveen-portfolio/) | Professional profile and technical capabilities |
 | [SOC Home Lab](https://github.com/Naveen04050722/enterprise-soc-home-lab) | SIEM implementation, detection engineering and incident investigations |
 | [VAPT Assessment Lab](https://naveen04050722.github.io/VAPT-Assessment-Lab/) | Vulnerability assessment, validation and technical reporting |
+| [Secure Python App](https://github.com/Naveen04050722/secure-python-app) | Secure authentication controls and Wazuh detection integration |
 | [Cybersecurity Knowledge Base](https://naveen04050722.github.io/hacking-notes-naveen/) | Security research, practical exercises and technical writeups |
 | [GitHub Profile](https://github.com/Naveen04050722) | Technical projects and documentation |
 
@@ -42,6 +44,7 @@ My practical work includes building a Wazuh SIEM/EDR home lab, engineering custo
 | Web Application Security | OWASP Top 10, SQL injection, XSS, IDOR, access-control testing |
 | Network Security | TCP/IP, DNS, packet analysis, firewall configuration and monitoring |
 | Active Directory Security | Domain enumeration, authentication security, Kerberos concepts, privilege analysis |
+| Secure Coding | Input validation, scrypt hashing, TOTP 2FA, rate limiting, account lockout, parameterised SQL |
 | Security Automation | Python, Bash, PowerShell |
 
 ## 02. Featured Projects & Technical Implementations
@@ -53,6 +56,7 @@ My practical work includes building a Wazuh SIEM/EDR home lab, engineering custo
 Designed and implemented a practical Security Operations environment to centralize endpoint telemetry, monitor security events, engineer detection logic, and investigate suspicious activities.
 
 **Architecture and implementation**
+
 - Deployed Wazuh Manager, Indexer, and Dashboard on Ubuntu Server.
 - Integrated Windows endpoint telemetry using Sysmon.
 - Configured centralized security-event collection and monitoring.
@@ -105,6 +109,7 @@ When five matching authentication failures occur within the configured 120-secon
 Conducted structured security assessments against authorized lab environments, focusing on attack-surface identification, vulnerability investigation, validation, and technical reporting.
 
 **Assessment activities**
+
 - Network discovery and TCP service enumeration.
 - Operating-system and service identification.
 - Vulnerability scanning and manual validation.
@@ -115,6 +120,7 @@ Conducted structured security assessments against authorized lab environments, f
 - Evidence collection and remediation-oriented reporting.
 
 **Selected assessment results**
+
 - Documented MS17-010 exposure on the lab's Client02 system.
 - Investigated anonymous FTP write access and potential interaction with the IIS web root.
 - Validated relevant HTTP responses and documented observed behaviour.
@@ -131,6 +137,7 @@ Conducted structured security assessments against authorized lab environments, f
 Practised enterprise identity-security assessment techniques in a controlled Windows domain environment, focusing on authentication mechanisms, account security, and privilege-related risks.
 
 **Technical exercises**
+
 - Active Directory domain and account enumeration.
 - Windows authentication and access-control analysis.
 - Kerberos security concepts and authentication assessment.
@@ -141,13 +148,40 @@ Practised enterprise identity-security assessment techniques in a controlled Win
 
 **Security focus:** Understanding how weaknesses in identity management and authentication can contribute to unauthorized access and lateral movement.
 
+### Secure Python Application — Secure Coding & Detection
+
+<sub>Technologies: Python · scrypt · TOTP · SQLite · Wazuh</sub>
+
+Developed a Python application to practise secure authentication and defensive application controls, then integrated its security events with Wazuh for detection testing.
+
+**Application security controls**
+
+- Input validation with strict allow-list rules.
+- scrypt password hashing with a random 16-byte salt per user.
+- TOTP-based two-factor authentication (RFC 6238).
+- Rate limiting (20 login attempts / 60 seconds per source).
+- Account lockout (5 failed attempts → 5 minutes).
+- Generic authentication responses to prevent username enumeration.
+- Parameterised SQLite queries.
+- Structured security event logging for SIEM ingestion.
+
+**Detection integration**
+
+- Authored Wazuh rules **100110–100113** for authentication activity, lockout events and repeated failed-authentication events.
+- Rule 100113 uses a five-event threshold within 120 seconds, mapped to **MITRE ATT&CK T1110**.
+- Rule behaviour tested with Wazuh Logtest; live alert evidence confirmed for rule 100110.
+- The repeated-event rule counts matching failed-authentication events — not same-account correlation.
+
+**Repository:** [Secure Python Application](https://github.com/Naveen04050722/secure-python-app)
+
 ### Cybersecurity Technical Knowledge Base
 
 Maintained a structured technical knowledge base containing practical security exercises, CTF documentation, and repeatable technical walkthroughs.
 
-**Selected documented machines:** Atom, Breeze, Grunt, Kwibi, Prison, Shinchan, Snuggle, Tussle, and Shiro.
+**Selected documented machines:** Atom, Breeze, Grunt, Kwibi, Prison, Shinchan, Snuggle and Tussle. Shiro is a work in progress.
 
 **Documentation includes**
+
 - Linux and Windows enumeration.
 - Privilege-escalation techniques.
 - Active Directory security assessments.
@@ -169,10 +203,19 @@ I focus on developing practical detection logic and understanding how security e
 Implemented custom detection logic to identify authentication failures and correlate repeated failures against the same account.
 
 **Detection objectives**
+
 - Identify repeated failed authentication attempts.
 - Correlate events within a defined time window.
 - Increase alert severity when correlation conditions are met.
 - Map relevant activity to MITRE ATT&CK T1110.
+
+### Wazuh — Application Security Events
+
+Integrated Secure Python Application authentication events with Wazuh and authored rules **100110–100113** for authentication activity, lockout events and repeated failed-authentication events.
+
+- Rule 100113 — five matching failed-authentication events within 120 seconds, mapped to **MITRE ATT&CK T1110**.
+- Rule behaviour tested with Wazuh Logtest; live alert evidence confirmed for rule 100110.
+- The repeated-event rule counts matching failed-authentication events; it should not be interpreted as same-account correlation.
 
 ### Splunk — Password-Spraying Detection
 
@@ -186,7 +229,7 @@ index=winevents EventCode=4625
 
 This analytical approach can help identify source IP addresses associated with failed logons against three or more distinct accounts.
 
-Field names, index names, and detection thresholds should be validated against the actual event source.
+**Note:** Field names, index names, and detection thresholds must be validated against the actual event source and field extractions.
 
 ---
 
@@ -197,7 +240,7 @@ Field names, index names, and detection thresholds should be validated against t
 | Wazuh 4.x | SIEM/EDR deployment, custom detection rules, FIM, SCA, alert investigation |
 | Splunk Enterprise | Security log analysis, SPL, dashboards and alerting |
 | Sysmon | Windows endpoint telemetry and process-event investigation |
-| SentinelOne | Endpoint security and alert-analysis exposure |
+| SentinelOne | Endpoint security and alert-analysis concepts |
 | Snort | Network intrusion detection and signature concepts |
 | Wireshark | Packet capture and network protocol analysis |
 | Nmap | Network discovery, service enumeration and vulnerability checks |
@@ -214,21 +257,30 @@ Field names, index names, and detection thresholds should be validated against t
 My technical work is supported by practical lab implementations, detection configurations, investigation reports, and documented assessment evidence.
 
 **SOC and Detection Engineering**
+
 - Custom Wazuh authentication rules: 100100 and 100101.
 - Encoded PowerShell detection investigation.
 - Six documented incident investigation reports.
 - Windows endpoint telemetry collection and analysis.
 
 **Vulnerability Assessment**
+
 - Documented MS17-010 assessment on Client02.
 - Anonymous FTP write-access investigation.
 - Service enumeration and vulnerability validation.
 - Supporting screenshots and assessment documentation.
 
 **Active Directory**
+
 - Token impersonation assessment.
 - PowerShell Remoting exercises.
 - Kerbrute-based authentication testing.
+
+**Secure Coding & AppSec**
+
+- Python secure application with scrypt, TOTP 2FA, rate limiting, lockout and parameterised SQLite.
+- Wazuh rules 100110–100113 for application security events.
+- Logtest validation and live alert evidence for rule 100110.
 
 Project-specific evidence is available through the linked repositories and assessment reports.
 
@@ -237,6 +289,7 @@ Project-specific evidence is available through the linked repositories and asses
 Continuously developing my capabilities in modern enterprise security technologies and advanced detection engineering.
 
 **Current learning priorities**
+
 - Microsoft Sentinel and Kusto Query Language (KQL).
 - Microsoft Defender XDR and endpoint investigation.
 - SOAR workflows and incident-response automation.
@@ -247,11 +300,12 @@ Continuously developing my capabilities in modern enterprise security technologi
 
 ## 07. Practical Learning & Experience
 
-- Completed 70+ CTF machine challenges and practical lab exercises.
-- Maintained nine documented technical writeups.
+- Completed 70+ CTF lab exercises and practical security challenges.
+- Maintained eight complete technical writeups (Shiro is a work in progress).
 - Built and maintained a Wazuh SIEM/EDR home lab.
 - Developed custom security detection and correlation rules.
 - Produced six incident investigation reports.
+- Developed a secure Python application with Wazuh detection integration.
 - Practised network, web application, Windows, Linux, and Active Directory security assessments.
 - Continuously develop technical knowledge through hands-on cybersecurity environments.
 
@@ -273,6 +327,7 @@ My approach emphasizes responsible testing, technical accuracy, and transparent 
 I am actively pursuing opportunities where I can contribute to security monitoring, threat detection, incident investigation, vulnerability assessment, and enterprise security operations.
 
 **Target roles**
+
 - SOC Analyst — L1
 - Security Operations Analyst
 - Information Security Analyst
@@ -286,10 +341,11 @@ I am particularly interested in working with security teams that value analytica
 
 | Platform | Link |
 |---|---|
-| Portfolio | [Visit Portfolio](https://naveen04050722.github.io/sample/) |
+| Portfolio | [Visit Portfolio](https://naveen04050722.github.io/naveen-portfolio/) |
 | GitHub | [View GitHub](https://github.com/Naveen04050722) |
 | SOC Home Lab | [View Project](https://github.com/Naveen04050722/enterprise-soc-home-lab) |
 | VAPT Assessment | [View Assessment](https://naveen04050722.github.io/VAPT-Assessment-Lab/) |
+| Secure Python App | [View Project](https://github.com/Naveen04050722/secure-python-app) |
 | Technical Notes | [Explore Writeups](https://naveen04050722.github.io/hacking-notes-naveen/) |
 
 ---
